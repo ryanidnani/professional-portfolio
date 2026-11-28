@@ -8,7 +8,6 @@ Calm typography, muted palette, minimal chrome. It complements LinkedIn rather t
 
 - Next.js (App Router) + TypeScript
 - Tailwind CSS
-- shadcn/ui
 
 ## Run locally
 
@@ -33,7 +32,7 @@ Edit the typed modules under `src/content/`:
 | File | Purpose |
 | --- | --- |
 | `profile.ts` | Name, tagline, and profile links |
-| `publications.ts` | Saved Scholar snapshot and known-work summaries. The live list is fetched from Google Scholar when the site is built, and the page notes that sync date. |
+| `publications.ts` | One record per work, keyed by its exact Google Scholar title: canonical link, summary, venue, and meeting. Citation counts are filled in from Scholar at build time, or from `scholar-snapshot.json` when Scholar is unreachable. |
 | `peer-reviews.ts` | Acknowledged reviews, and confidential reviews counted by journal |
 | `projects.ts` | Personal builds, with separate live, source, and write-up links |
 

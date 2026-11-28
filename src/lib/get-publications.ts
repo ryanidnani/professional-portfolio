@@ -1,4 +1,7 @@
-import { knownPublicationLinks, venueHomepage } from "@/content/publications";
+import {
+  publicationRecord,
+  reportUnmatchedPublicationRecords,
+} from "@/content/publications";
 import scholarSnapshot from "@/content/scholar-snapshot.json";
 import type { Publication } from "@/content/types";
 
@@ -41,6 +44,7 @@ function cleanVenue(venue: string): string {
     .trim();
 }
 
+/** Used only when a work has no explicit status on its publication record. */
 function inferStatus(title: string, venue: string): Publication["status"] {
   const haystack = `${title} ${venue}`.toLowerCase();
   if (
@@ -52,28 +56,6 @@ function inferStatus(title: string, venue: string): Publication["status"] {
     return "poster";
   }
   return "published";
-}
-
-function knownWork(
-  title: string,
-): {
-  summary: string;
-  url: string;
-  authors?: string;
-  meeting?: string;
-  meetingUrl?: string;
-} | undefined {
-  // Prefer the JITC poster (starts with 1025) over the similarly titled AIChE paper.
-  const match = knownPublicationLinks.find((entry) => entry.match.test(title));
-  return match
-    ? {
-        summary: match.summary,
-        url: match.url,
-        authors: match.authors,
-        meeting: match.meeting,
-        meetingUrl: match.meetingUrl,
-      }
-    : undefined;
 }
 
 function scholarCitationUrl(href: string): string {
@@ -92,24 +74,24 @@ type ScholarRecord = {
   scholarHref: string;
 };
 
-function toPublication(record: ScholarRecord): Publication {
-  const known = knownWork(record.title);
-  const venue = cleanVenue(record.venue);
+function toPublication(scholar: ScholarRecord): Publication {
+  const curated = publicationRecord(scholar.title);
+  const venue = cleanVenue(scholar.venue);
   return {
-    id: `scholar-${record.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48)}`,
-    title: record.title,
+    id: `scholar-${scholar.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48)}`,
+    title: scholar.title,
     venue: venue || "Publication",
-    venueUrl: venueHomepage(venue),
-    meeting: known?.meeting,
-    meetingUrl: known?.meetingUrl,
-    year: record.year,
-    authors: known?.authors || record.authors || "R Idnani",
-    summary: known?.summary ?? "",
-    url: known?.url ?? scholarCitationUrl(record.scholarHref),
-    status: inferStatus(record.title, venue),
-    citedBy: record.citedBy,
-    citedByUrl: record.citedByUrl
-      ? scholarCitationUrl(record.citedByUrl)
+    venueUrl: curated?.venueUrl,
+    meeting: curated?.meeting,
+    meetingUrl: curated?.meetingUrl,
+    year: scholar.year,
+    authors: curated?.authors || scholar.authors || "R Idnani",
+    summary: curated?.summary ?? "",
+    url: curated?.url ?? scholarCitationUrl(scholar.scholarHref),
+    status: curated?.status ?? inferStatus(scholar.title, venue),
+    citedBy: scholar.citedBy,
+    citedByUrl: scholar.citedByUrl
+      ? scholarCitationUrl(scholar.citedByUrl)
       : undefined,
     isSample: false,
   };
@@ -208,13 +190,16 @@ export async function getPublications(): Promise<PublicationList> {
     console.warn(
       "Google Scholar was unavailable. Using the saved publication list.",
     );
+    const items = sortLikeScholar(scholarSnapshot.publications.map(toPublication));
+    reportUnmatchedPublicationRecords(items.map((item) => item.title));
     return {
-      items: sortLikeScholar(scholarSnapshot.publications.map(toPublication)),
+      items,
       source: "saved-snapshot",
       syncedAt: scholarSnapshot.syncedAt,
     };
   }
   console.log(`Loaded ${collected.length} publications from Google Scholar.`);
+  reportUnmatchedPublicationRecords(collected.map((item) => item.title));
   return {
     items: sortLikeScholar(collected),
     source: "google-scholar",

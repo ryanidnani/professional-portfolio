@@ -23,6 +23,28 @@ export type Publication = SampleFlag & {
 };
 
 /**
+ * Curated fields for one work on the Google Scholar profile.
+ * `title` must match that profile exactly. Citation counts, year, and the
+ * venue name are filled in from Scholar at build time.
+ */
+export type PublicationRecord = {
+  title: string;
+  summary?: string;
+  /** Canonical article, DOI, or abstract page. */
+  url?: string;
+  /** Full author line when Scholar truncates the list. */
+  authors?: string;
+  /** Journal or conference homepage. */
+  venueUrl?: string;
+  /** Meeting name shown beside the venue. */
+  meeting?: string;
+  /** Society or meeting homepage. */
+  meetingUrl?: string;
+  /** Defaults from the Scholar venue. Set this when that guess would be wrong. */
+  status?: Publication["status"];
+};
+
+/**
  * Every review links to the journal homepage.
  * Acknowledged reviews may also name the article and link to its public page.
  * Confidential reviews keep the manuscript private.

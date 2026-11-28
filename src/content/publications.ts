@@ -1,80 +1,82 @@
+import type { PublicationRecord } from "./types";
+
 /**
- * Descriptions and canonical links for known works. Citation counts come
- * from Google Scholar. The published site keeps the last successful reading
- * in scholar-snapshot.json when a build cannot reach Scholar.
- *
- * Homepages are matched on the cleaned venue name.
+ * One record per work. `title` is the exact Google Scholar title.
+ * Citation counts, year, and the venue name come from Scholar. A work with
+ * no record here still appears, linked to its Scholar page.
  */
-const venueHomepages: { venue: RegExp; url: string }[] = [
+export const publicationRecords: PublicationRecord[] = [
   {
-    venue: /^Frontiers in Physiology$/i,
-    url: "https://www.frontiersin.org/journals/physiology",
-  },
-  {
-    venue: /^Bioprinting$/i,
-    url: "https://www.sciencedirect.com/journal/bioprinting",
-  },
-  {
-    venue: /^ASAIO Journal$/i,
-    url: "https://journals.lww.com/asaiojournal/",
-  },
-  {
-    venue: /^Journal for ImmunoTherapy of Cancer$/i,
-    url: "https://jitc.bmj.com/",
-  },
-  {
-    venue: /^2025 AIChE Annual Meeting$/i,
-    url: "https://www.aiche.org/conferences/aiche-annual-meeting/2025",
-  },
-];
-
-export function venueHomepage(venue: string): string | undefined {
-  return venueHomepages.find((entry) => entry.venue.test(venue))?.url;
-}
-
-export const knownPublicationLinks: {
-  match: RegExp;
-  summary: string;
-  url: string;
-  /** Full author line when Scholar truncates the list. */
-  authors?: string;
-  /** Meeting name shown beside the journal. */
-  meeting?: string;
-  /** Society or meeting homepage. */
-  meetingUrl?: string;
-}[] = [
-  {
-    match: /inexpensive open.?source chamber/i,
+    title:
+      "An inexpensive open-source chamber for controlled hypoxia/hyperoxia exposure",
     summary:
       "Open-source hardware for controlled hypoxia and hyperoxia exposure in perinatal biology research.",
     url: "https://doi.org/10.3389/fphys.2022.891005",
+    venueUrl: "https://www.frontiersin.org/journals/physiology",
   },
   {
-    match: /engineering the future of organ transplantation/i,
+    title:
+      "Engineering the Future of Organ Transplantation: A Comprehensive Review of 3D Bioprinting Advances for Organ Bioengineering",
     summary:
       "Review of organ-scale 3D bioprinting spanning design constraints, bioprinting physics, biomaterials, and translational considerations.",
     url: "https://doi.org/10.1016/j.bprint.2025.e00463",
+    venueUrl: "https://www.sciencedirect.com/journal/bioprinting",
   },
   {
-    match: /navier/i,
+    title:
+      "Leveraging Navier–Stokes Principles to Engineer Perfusable Bioorgans: A Physics-Guided Paradigm for Bioprinting",
     summary:
       "Physics-guided framing of perfusable bioorgan design using Navier–Stokes principles for bioprinting.",
     url: "https://doi.org/10.1097/mat.0000000000002834",
+    venueUrl: "https://journals.lww.com/asaiojournal/",
   },
   {
-    match: /^1025\b/i,
-    summary: "",
+    title:
+      "1025 Engineering structurally diverse PBAE nanoparticles to restore tumor immunogenicity via antigen processing machinery pDNA delivery",
     url: "https://doi.org/10.1136/jitc-2025-sitc2025.1025",
-    meeting: "SITC",
-    meetingUrl: "https://www.sitcancer.org/",
     authors:
       "GM Shoemaker, J Kollings, KK Zhang, R Idnani, SR Shannon, R Blanco-Sarmiento, E Idnani, KM Luly, L Xu, SY Tzeng, JJ Green, JC Sunshine",
+    venueUrl: "https://jitc.bmj.com/",
+    meeting: "SITC",
+    meetingUrl: "https://www.sitcancer.org/",
+    status: "poster",
   },
   {
-    match: /^(?!1025\b).*structurally diverse pbae/i,
-    summary: "",
+    title:
+      "Engineering Structurally Diverse Pbae Nanoparticles to Restore Tumor Immunogenicity Via Antigen Processing Machinery Delivery",
     url: "https://aiche.confex.com/aiche/2025/meetingapp.cgi/Paper/713417",
     authors:
       "GM Shoemaker, J Kollings, R Idnani, L Xu, R Blanco-Sarmiento, KK Zhang, SY Tzeng, JJ Green, JC Sunshine",
+    venueUrl: "https://www.aiche.org/conferences/aiche-annual-meeting/2025",
+    status: "poster",
   },
 ];
+
+const publicationRecordsByTitle = new Map<string, PublicationRecord>();
+
+for (const record of publicationRecords) {
+  const title = record.title.trim();
+  if (!title) {
+    throw new Error("A publication record is missing its Scholar title.");
+  }
+  if (publicationRecordsByTitle.has(title)) {
+    throw new Error(`Duplicate publication title: ${title}`);
+  }
+  publicationRecordsByTitle.set(title, record);
+}
+
+export function publicationRecord(title: string): PublicationRecord | undefined {
+  return publicationRecordsByTitle.get(title.trim());
+}
+
+/** Name curated records whose title is no longer on the Scholar list. */
+export function reportUnmatchedPublicationRecords(titles: Iterable<string>): void {
+  const seen = new Set(titles);
+  const missing = publicationRecords.filter((record) => !seen.has(record.title.trim()));
+  if (missing.length === 0) return;
+  console.warn(
+    `These publication records did not match a Google Scholar title:\n${missing
+      .map((record) => `- ${record.title}`)
+      .join("\n")}`,
+  );
+}

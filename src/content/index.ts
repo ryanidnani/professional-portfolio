@@ -1,5 +1,5 @@
 export { profile } from "./profile";
-export { knownPublicationLinks } from "./publications";
+export { publicationRecords } from "./publications";
 export {
   confidentialReviewGroups,
   peerReviews,
@@ -10,6 +10,7 @@ export type { ConfidentialReviewGroup } from "./peer-reviews";
 export { projects } from "./projects";
 export type {
   Publication,
+  PublicationRecord,
   PeerReview,
   PersonalProject,
   SiteProfile,
