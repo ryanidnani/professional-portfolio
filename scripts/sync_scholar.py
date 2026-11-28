@@ -40,6 +40,17 @@ RECORD_KEYS = (
     "citedByUrl",
     "scholarHref",
 )
+# Scholar truncates long author lists. Keep the complete lines for these titles.
+AUTHOR_OVERRIDES = (
+    (
+        re.compile(r"^1025\b", re.IGNORECASE),
+        "GM Shoemaker, J Kollings, KK Zhang, R Idnani, SR Shannon, R Blanco-Sarmiento, E Idnani, KM Luly, L Xu, SY Tzeng, JJ Green, JC Sunshine",
+    ),
+    (
+        re.compile(r"^(?!1025\b).*structurally diverse pbae", re.IGNORECASE),
+        "GM Shoemaker, J Kollings, R Idnani, L Xu, R Blanco-Sarmiento, KK Zhang, SY Tzeng, JJ Green, JC Sunshine",
+    ),
+)
 
 
 def decode_html(value: str) -> str:
@@ -81,6 +92,13 @@ def absolute_scholar_url(href: str) -> str:
     return f"https://scholar.google.com{href}"
 
 
+def complete_authors(title: str, authors: str) -> str:
+    for pattern, full in AUTHOR_OVERRIDES:
+        if pattern.search(title):
+            return full
+    return authors
+
+
 def parse_profile(html: str) -> list[dict[str, object]]:
     publications: list[dict[str, object]] = []
     seen: set[str] = set()
@@ -117,7 +135,7 @@ def parse_profile(html: str) -> list[dict[str, object]]:
         publications.append(
             {
                 "title": title,
-                "authors": gray[0] if gray else "R Idnani",
+                "authors": complete_authors(title, gray[0] if gray else "R Idnani"),
                 "venue": clean_venue(gray[1] if len(gray) > 1 else ""),
                 "year": int(year_match.group(1)) if year_match else 0,
                 "citedBy": cited_by,

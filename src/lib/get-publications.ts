@@ -1,4 +1,4 @@
-import { knownPublicationLinks } from "@/content/publications";
+import { journalHomepage, knownPublicationLinks } from "@/content/publications";
 import scholarSnapshot from "@/content/scholar-snapshot.json";
 import type { Publication } from "@/content/types";
 
@@ -54,10 +54,26 @@ function inferStatus(title: string, venue: string): Publication["status"] {
   return "published";
 }
 
-function knownWork(title: string): { summary: string; url: string } | undefined {
+function knownWork(
+  title: string,
+): {
+  summary: string;
+  url: string;
+  authors?: string;
+  meeting?: string;
+  meetingUrl?: string;
+} | undefined {
   // Prefer the JITC poster (starts with 1025) over the similarly titled AIChE paper.
   const match = knownPublicationLinks.find((entry) => entry.match.test(title));
-  return match ? { summary: match.summary, url: match.url } : undefined;
+  return match
+    ? {
+        summary: match.summary,
+        url: match.url,
+        authors: match.authors,
+        meeting: match.meeting,
+        meetingUrl: match.meetingUrl,
+      }
+    : undefined;
 }
 
 function scholarCitationUrl(href: string): string {
@@ -83,8 +99,11 @@ function toPublication(record: ScholarRecord): Publication {
     id: `scholar-${record.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48)}`,
     title: record.title,
     venue: venue || "Publication",
+    venueUrl: journalHomepage(venue),
+    meeting: known?.meeting,
+    meetingUrl: known?.meetingUrl,
     year: record.year,
-    authors: record.authors || "R Idnani",
+    authors: known?.authors || record.authors || "R Idnani",
     summary: known?.summary ?? "",
     url: known?.url ?? scholarCitationUrl(record.scholarHref),
     status: inferStatus(record.title, venue),

@@ -1,5 +1,6 @@
 import { Entry, EntryList, EntryMeta } from "@/components/entry-list";
 import { Section } from "@/components/section";
+import { TextLink } from "@/components/text-link";
 import { confidentialReviewGroups, publishedReviews } from "@/content";
 
 function reviewCount(count: number): string {
@@ -26,7 +27,9 @@ export function PeerReviewsSection() {
                 isSample={review.isSample}
               >
                 <EntryMeta>
-                  {review.venue} · {review.role}
+                  <TextLink href={review.journalUrl}>{review.venue}</TextLink>
+                  {" · "}
+                  {review.role}
                 </EntryMeta>
               </Entry>
             ))}
@@ -43,6 +46,7 @@ export function PeerReviewsSection() {
                 key={group.id}
                 year={group.year}
                 title={group.venue}
+                href={group.journalUrl}
                 isSample={group.isSample}
               >
                 <EntryMeta>

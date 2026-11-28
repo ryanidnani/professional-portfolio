@@ -1,8 +1,8 @@
 import type { PeerReview } from "./types";
 
 /**
- * Acknowledged reviews can name the article. Unpublished reviews record only
- * the journal, year, and role — no manuscript title, decision, or link.
+ * Every review links to the journal homepage. Acknowledged reviews can also
+ * name the article. Unpublished reviews omit the manuscript title and decision.
  */
 export const peerReviews: PeerReview[] = [
   {
@@ -10,6 +10,8 @@ export const peerReviews: PeerReview[] = [
     venue: "Frontiers in Bioengineering and Biotechnology",
     year: 2026,
     role: "Peer reviewer",
+    journalUrl:
+      "https://www.frontiersin.org/journals/bioengineering-and-biotechnology",
     manuscriptTitle:
       "From biological scaffold to multifunctional bioplatform: research progress and applications of decellularized extracellular matrix",
     visibility: "published",
@@ -23,6 +25,8 @@ export const peerReviews: PeerReview[] = [
     year: 2026,
     role: "Peer reviewer",
     visibility: "unpublished",
+    journalUrl:
+      "https://www.frontiersin.org/journals/bioengineering-and-biotechnology",
     isSample: false,
   },
   {
@@ -31,6 +35,7 @@ export const peerReviews: PeerReview[] = [
     year: 2026,
     role: "Peer reviewer",
     visibility: "unpublished",
+    journalUrl: "https://www.sciencedirect.com/journal/results-in-engineering",
     isSample: false,
   },
   {
@@ -39,6 +44,8 @@ export const peerReviews: PeerReview[] = [
     year: 2026,
     role: "Peer reviewer",
     visibility: "unpublished",
+    journalUrl:
+      "https://www.frontiersin.org/journals/bioengineering-and-biotechnology",
     isSample: false,
   },
   {
@@ -47,6 +54,7 @@ export const peerReviews: PeerReview[] = [
     year: 2026,
     role: "Peer reviewer",
     visibility: "unpublished",
+    journalUrl: "https://www.frontiersin.org/journals/medical-engineering",
     isSample: false,
   },
 ];
@@ -66,6 +74,7 @@ export type ConfidentialReviewGroup = {
   venue: string;
   year: number;
   role: string;
+  journalUrl: string;
   count: number;
   isSample: boolean;
 };
@@ -77,9 +86,13 @@ export function confidentialReviewGroups(
   const groups = new Map<string, ConfidentialReviewGroup>();
 
   for (const review of reviews) {
-    const id = [review.year, review.venue, review.role, review.isSample].join(
-      "\0",
-    );
+    const id = [
+      review.year,
+      review.venue,
+      review.role,
+      review.journalUrl,
+      review.isSample,
+    ].join("\0");
     const existing = groups.get(id);
     if (existing) {
       existing.count += 1;
@@ -90,6 +103,7 @@ export function confidentialReviewGroups(
       venue: review.venue,
       year: review.year,
       role: review.role,
+      journalUrl: review.journalUrl,
       count: 1,
       isSample: review.isSample,
     });

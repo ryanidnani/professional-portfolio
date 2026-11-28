@@ -31,7 +31,21 @@ function PublicationList({ items }: { items: Publication[] }) {
           >
             <EntryMeta>{pub.authors}</EntryMeta>
             <EntryMeta>
-              {pub.venue}
+              {pub.venueUrl ? (
+                <TextLink href={pub.venueUrl}>{pub.venue}</TextLink>
+              ) : (
+                pub.venue
+              )}
+              {pub.meeting ? (
+                <>
+                  {" · "}
+                  {pub.meetingUrl ? (
+                    <TextLink href={pub.meetingUrl}>{pub.meeting}</TextLink>
+                  ) : (
+                    pub.meeting
+                  )}
+                </>
+              ) : null}
               {showStatus ? ` · ${statusLabel[pub.status]}` : null}
               {pub.citedBy > 0 ? (
                 <>

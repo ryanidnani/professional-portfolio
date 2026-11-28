@@ -39,7 +39,7 @@ Edit the typed modules under `src/content/`:
 
 ### Peer reviews
 
-Unpublished manuscripts stay confidential. Record only the journal, year, and role. Do not add a manuscript title, an editorial decision, or a link. Add a title and acknowledgment link only after the journal has publicly named the reviewer.
+Every review links to the journal homepage. Unpublished manuscripts stay confidential: record the journal, year, role, and that homepage, and do not add a manuscript title, an editorial decision, or a link to the manuscript. Add a title and acknowledgment link only after the journal has publicly named the reviewer.
 
 ### Projects
 

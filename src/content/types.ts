@@ -7,24 +7,33 @@ export type Publication = SampleFlag & {
   id: string;
   title: string;
   venue: string;
+  /** Meeting, when the venue is the abstract journal. */
+  meeting?: string;
+  /** Meeting or society homepage. */
+  meetingUrl?: string;
   year: number;
   authors: string;
   summary: string;
   url?: string;
+  /** Journal homepage. Conferences have no journal link. */
+  venueUrl?: string;
   status: "published" | "preprint" | "in-review" | "poster";
   citedBy: number;
   citedByUrl?: string;
 };
 
 /**
- * Acknowledged reviews may name the article and link to the journal page.
- * Confidential reviews keep only the journal, year, and role.
+ * Every review links to the journal homepage.
+ * Acknowledged reviews may also name the article and link to its public page.
+ * Confidential reviews keep the manuscript private.
  */
 export type PeerReview = SampleFlag & {
   id: string;
   venue: string;
   year: number;
   role: string;
+  /** Journal homepage. Never a manuscript or decision page. */
+  journalUrl: string;
 } & (
     | {
         visibility: "published";

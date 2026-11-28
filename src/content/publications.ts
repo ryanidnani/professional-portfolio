@@ -2,8 +2,44 @@
  * Descriptions and canonical links for known works. Citation counts come
  * from Google Scholar. The published site keeps the last successful reading
  * in scholar-snapshot.json when a build cannot reach Scholar.
+ *
+ * Journal homepages are matched on the cleaned venue name. A conference
+ * venue stays unlinked.
  */
-export const knownPublicationLinks: { match: RegExp; summary: string; url: string }[] = [
+const journalHomepages: { venue: RegExp; url: string }[] = [
+  {
+    venue: /^Frontiers in Physiology$/i,
+    url: "https://www.frontiersin.org/journals/physiology",
+  },
+  {
+    venue: /^Bioprinting$/i,
+    url: "https://www.sciencedirect.com/journal/bioprinting",
+  },
+  {
+    venue: /^ASAIO Journal$/i,
+    url: "https://journals.lww.com/asaiojournal/",
+  },
+  {
+    venue: /^Journal for ImmunoTherapy of Cancer$/i,
+    url: "https://jitc.bmj.com/",
+  },
+];
+
+export function journalHomepage(venue: string): string | undefined {
+  return journalHomepages.find((entry) => entry.venue.test(venue))?.url;
+}
+
+export const knownPublicationLinks: {
+  match: RegExp;
+  summary: string;
+  url: string;
+  /** Full author line when Scholar truncates the list. */
+  authors?: string;
+  /** Meeting name shown beside the journal. */
+  meeting?: string;
+  /** Society or meeting homepage. */
+  meetingUrl?: string;
+}[] = [
   {
     match: /inexpensive open.?source chamber/i,
     summary:
@@ -26,10 +62,16 @@ export const knownPublicationLinks: { match: RegExp; summary: string; url: strin
     match: /^1025\b/i,
     summary: "",
     url: "https://doi.org/10.1136/jitc-2025-sitc2025.1025",
+    meeting: "SITC",
+    meetingUrl: "https://www.sitcancer.org/",
+    authors:
+      "GM Shoemaker, J Kollings, KK Zhang, R Idnani, SR Shannon, R Blanco-Sarmiento, E Idnani, KM Luly, L Xu, SY Tzeng, JJ Green, JC Sunshine",
   },
   {
     match: /^(?!1025\b).*structurally diverse pbae/i,
     summary: "",
     url: "https://aiche.confex.com/aiche/2025/meetingapp.cgi/Paper/713417",
+    authors:
+      "GM Shoemaker, J Kollings, R Idnani, L Xu, R Blanco-Sarmiento, KK Zhang, SY Tzeng, JJ Green, JC Sunshine",
   },
 ];
