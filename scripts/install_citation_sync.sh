@@ -6,11 +6,14 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LABEL="com.ryanidnani.portfolio-citations"
+APP="${HOME}/Library/Application Support/portfolio-citations"
 PLIST="${HOME}/Library/LaunchAgents/${LABEL}.plist"
 PYTHON="$(pyenv which python3 2>/dev/null || command -v python3)"
 DOMAIN="gui/$(id -u)"
 
-mkdir -p "${HOME}/Library/LaunchAgents" "${HOME}/Library/Logs" "${HOME}/.cache"
+mkdir -p "$APP" "${HOME}/Library/LaunchAgents" "${HOME}/Library/Logs" "${HOME}/.cache"
+cp "${ROOT}/scripts/publish_citations.sh" "${APP}/publish_citations.sh"
+chmod +x "${APP}/publish_citations.sh"
 
 cat >"$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -22,7 +25,7 @@ cat >"$PLIST" <<EOF
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>${ROOT}/scripts/publish_citations.sh</string>
+    <string>${APP}/publish_citations.sh</string>
   </array>
   <key>StartInterval</key>
   <integer>21600</integer>
