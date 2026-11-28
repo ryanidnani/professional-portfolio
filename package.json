@@ -6,7 +6,8 @@
     "dev": "next dev --hostname 127.0.0.1 --port 43127",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 43127",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync-citations": "python3 scripts/sync_scholar.py"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

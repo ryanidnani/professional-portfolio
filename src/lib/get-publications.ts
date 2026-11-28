@@ -1,4 +1,5 @@
-import { fallbackPublications, knownPublicationLinks } from "@/content/publications";
+import { knownPublicationLinks } from "@/content/publications";
+import scholarSnapshot from "@/content/scholar-snapshot.json";
 import type { Publication } from "@/content/types";
 
 export const GOOGLE_SCHOLAR_USER_ID = "XKmKMLYAAAAJ";
@@ -32,7 +33,12 @@ function stripTags(value: string): string {
 }
 
 function cleanVenue(venue: string): string {
-  return venue.replace(/,?\s*\d{4}\s*$/, "").trim();
+  return venue
+    .replace(/,?\s*\d{4}\s*$/, "")
+    .replace(/,?\s+e\d+\s*$/i, "")
+    .replace(/\s+\d+\s*\([^)]*\)\s*$/, "")
+    .replace(/\s+\d+,\s*[\w.]+\s*$/, "")
+    .trim();
 }
 
 function inferStatus(title: string, venue: string): Publication["status"] {
@@ -55,8 +61,39 @@ function knownWork(title: string): { summary: string; url: string } | undefined 
 }
 
 function scholarCitationUrl(href: string): string {
+  if (!href) return "";
   if (href.startsWith("http")) return href;
   return `https://scholar.google.com${href}`;
+}
+
+type ScholarRecord = {
+  title: string;
+  authors: string;
+  venue: string;
+  year: number;
+  citedBy: number;
+  citedByUrl: string;
+  scholarHref: string;
+};
+
+function toPublication(record: ScholarRecord): Publication {
+  const known = knownWork(record.title);
+  const venue = cleanVenue(record.venue);
+  return {
+    id: `scholar-${record.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48)}`,
+    title: record.title,
+    venue: venue || "Publication",
+    year: record.year,
+    authors: record.authors || "R Idnani",
+    summary: known?.summary ?? "",
+    url: known?.url ?? scholarCitationUrl(record.scholarHref),
+    status: inferStatus(record.title, venue),
+    citedBy: record.citedBy,
+    citedByUrl: record.citedByUrl
+      ? scholarCitationUrl(record.citedByUrl)
+      : undefined,
+    isSample: false,
+  };
 }
 
 export function parseScholarProfile(html: string): Publication[] {
@@ -82,25 +119,17 @@ export function parseScholarProfile(html: string): Publication[] {
       /class="gsc_a_y">[\s\S]*?class="gsc_a_h[^"]*">(\d{4})/,
     );
 
-    const citedBy = Number.parseInt(stripTags(citeMatch?.[2] ?? ""), 10) || 0;
-    const citeHref = decodeHtml(citeMatch?.[1] ?? "").trim();
-    const known = knownWork(title);
-    const venue = cleanVenue(gray[1] ?? "");
-    const scholarHref = decodeHtml(titleMatch[1]);
-
-    publications.push({
-      id: `scholar-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48)}`,
-      title,
-      venue: venue || "Publication",
-      year: yearMatch ? Number.parseInt(yearMatch[1], 10) : 0,
-      authors: gray[0] || "R Idnani",
-      summary: known?.summary ?? "",
-      url: known?.url ?? scholarCitationUrl(scholarHref),
-      status: inferStatus(title, venue),
-      citedBy,
-      citedByUrl: citeHref ? scholarCitationUrl(citeHref) : undefined,
-      isSample: false,
-    });
+    publications.push(
+      toPublication({
+        title,
+        authors: gray[0] || "R Idnani",
+        venue: gray[1] ?? "",
+        year: yearMatch ? Number.parseInt(yearMatch[1], 10) : 0,
+        citedBy: Number.parseInt(stripTags(citeMatch?.[2] ?? ""), 10) || 0,
+        citedByUrl: decodeHtml(citeMatch?.[1] ?? "").trim(),
+        scholarHref: decodeHtml(titleMatch[1]),
+      }),
+    );
   }
 
   return publications;
@@ -157,11 +186,13 @@ export async function getPublications(): Promise<PublicationList> {
   }
 
   if (collected.length === 0) {
-    console.warn("Google Scholar was unavailable. Using the saved publication list.");
+    console.warn(
+      "Google Scholar was unavailable. Using the saved publication list.",
+    );
     return {
-      items: sortLikeScholar(fallbackPublications),
+      items: sortLikeScholar(scholarSnapshot.publications.map(toPublication)),
       source: "saved-snapshot",
-      syncedAt,
+      syncedAt: scholarSnapshot.syncedAt,
     };
   }
   console.log(`Loaded ${collected.length} publications from Google Scholar.`);

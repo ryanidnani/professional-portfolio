@@ -72,7 +72,7 @@ export async function PublicationsSection() {
   const syncNote =
     source === "google-scholar"
       ? `Publication list synced from Google Scholar on ${syncedOn}.`
-      : `Showing the saved publication list. Google Scholar could not be reached on ${syncedOn}.`;
+      : `Citation counts from Google Scholar as of ${syncedOn}.`;
 
   return (
     <Section id="publications">

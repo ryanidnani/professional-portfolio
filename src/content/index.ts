@@ -1,5 +1,5 @@
 export { profile } from "./profile";
-export { fallbackPublications, knownPublicationLinks } from "./publications";
+export { knownPublicationLinks } from "./publications";
 export {
   confidentialReviewGroups,
   peerReviews,

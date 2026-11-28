@@ -1,0 +1,50 @@
+{
+  "syncedAt": "2026-11-28T00:28:53Z",
+  "publications": [
+    {
+      "title": "An inexpensive open-source chamber for controlled hypoxia/hyperoxia exposure",
+      "authors": "TC Hillman, R Idnani, CG Wilson",
+      "venue": "Frontiers in Physiology 13, 891005",
+      "year": 2022,
+      "citedBy": 13,
+      "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2716538558916661193",
+      "scholarHref": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=XKmKMLYAAAAJ&pagesize=100&citation_for_view=XKmKMLYAAAAJ:u-x6o8ySG0sC"
+    },
+    {
+      "title": "Engineering the Future of Organ Transplantation: A Comprehensive Review of 3D Bioprinting Advances for Organ Bioengineering",
+      "authors": "R Idnani, S Khan",
+      "venue": "Bioprinting, e00463",
+      "year": 2025,
+      "citedBy": 5,
+      "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=285289093846308472",
+      "scholarHref": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=XKmKMLYAAAAJ&pagesize=100&citation_for_view=XKmKMLYAAAAJ:u5HHmVD_uO8C"
+    },
+    {
+      "title": "Leveraging Navier–Stokes Principles to Engineer Perfusable Bioorgans: A Physics-Guided Paradigm for Bioprinting",
+      "authors": "S Khan, R Idnani, AV Garcia",
+      "venue": "ASAIO Journal",
+      "year": 2026,
+      "citedBy": 0,
+      "citedByUrl": "",
+      "scholarHref": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=XKmKMLYAAAAJ&pagesize=100&citation_for_view=XKmKMLYAAAAJ:2osOgNQ5qMEC"
+    },
+    {
+      "title": "1025 Engineering structurally diverse PBAE nanoparticles to restore tumor immunogenicity via antigen processing machinery pDNA delivery",
+      "authors": "GM Shoemaker, J Kollings, KK Zhang, R Idnani, SR Shannon, ...",
+      "venue": "Journal for ImmunoTherapy of Cancer 13 (Suppl 2)",
+      "year": 2025,
+      "citedBy": 0,
+      "citedByUrl": "",
+      "scholarHref": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=XKmKMLYAAAAJ&pagesize=100&citation_for_view=XKmKMLYAAAAJ:9yKSN-GCB0IC"
+    },
+    {
+      "title": "Engineering Structurally Diverse Pbae Nanoparticles to Restore Tumor Immunogenicity Via Antigen Processing Machinery Delivery",
+      "authors": "G Shoemaker, J Kollings, R Idnani, L Xu, R Blanco-Sarmiento, K Zhang, ...",
+      "venue": "2025 AIChE Annual Meeting",
+      "year": 2025,
+      "citedBy": 0,
+      "citedByUrl": "",
+      "scholarHref": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=XKmKMLYAAAAJ&pagesize=100&citation_for_view=XKmKMLYAAAAJ:d1gkVwhDpl0C"
+    }
+  ]
+}
