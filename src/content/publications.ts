@@ -62,7 +62,9 @@ export const fallbackPublications: Publication[] = [
     summary: knownPublicationLinks[1].summary,
     url: knownPublicationLinks[1].url,
     status: "published",
-    citedBy: 4,
+    citedBy: 5,
+    citedByUrl:
+      "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=285289093846308472",
     isSample: false,
   },
   {
