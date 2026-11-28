@@ -41,6 +41,14 @@ export const peerReviews: PeerReview[] = [
     visibility: "unpublished",
     isSample: false,
   },
+  {
+    id: "review-unpub-frontiers-medeng-2026-a",
+    venue: "Frontiers in Medical Engineering",
+    year: 2026,
+    role: "Peer reviewer",
+    visibility: "unpublished",
+    isSample: false,
+  },
 ];
 
 export const publishedReviews = peerReviews.filter(
