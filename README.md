@@ -42,11 +42,7 @@ Every review links to the journal homepage. Unpublished manuscripts stay confide
 
 ### Projects
 
-Set the link that matches the artifact, and leave the others unset:
-
-- `url` — live project
-- `repoUrl` — source code
-- `writeUpUrl` — detailed write-up
+The title links to where the project lives. Set `url` for a deployed project. If there is no live site, set `writeUpUrl` or `repoUrl` and the title links there instead.
 
 `isSample: true` badges an entry that is not yet verified. Verified entries keep it `false`. Do not invent claims.
 

@@ -73,11 +73,11 @@ export type PersonalProject = SampleFlag & {
   year: number;
   blurb: string;
   stack: string[];
-  /** Deployed project. */
+  /** Where the project lives. The title links here. */
   url?: string;
-  /** Source repository. */
+  /** Source repository, used when there is no live project or write-up. */
   repoUrl?: string;
-  /** Article or longer write-up. */
+  /** Article or longer write-up, used when there is no live project. */
   writeUpUrl?: string;
 };
 

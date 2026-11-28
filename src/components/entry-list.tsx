@@ -1,10 +1,22 @@
 import type { ReactNode } from "react";
 import { SampleBadge } from "@/components/sample-badge";
 import { TextLink } from "@/components/text-link";
+import { cn } from "@/lib/utils";
 
-export function EntryList({ children }: { children: ReactNode }) {
+export function EntryList({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <ul className="mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+    <ul
+      className={cn(
+        "mt-3 divide-y divide-[var(--line)] border-y border-[var(--line)]",
+        className,
+      )}
+    >
       {children}
     </ul>
   );
@@ -30,7 +42,13 @@ export function Entry({
       </time>
       <div className="min-w-0">
         <h3 className="font-[family-name:var(--font-serif)] text-[1.05rem] font-semibold leading-snug text-[var(--ink)] sm:text-[1.125rem]">
-          {href ? <TextLink href={href}>{title}</TextLink> : title}
+          {href ? (
+            <TextLink href={href} tone="ink">
+              {title}
+            </TextLink>
+          ) : (
+            title
+          )}
           {isSample ? (
             <>
               {" "}

@@ -14,7 +14,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "scroll-mt-16 px-5 py-12 sm:px-6 sm:py-14",
+        "scroll-mt-16 px-5 py-14 sm:px-6 sm:py-16",
         bordered && "border-t border-[var(--line)]",
       )}
     >

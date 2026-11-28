@@ -5,18 +5,22 @@ export function TextLink({
   href,
   children,
   className,
+  tone = "link",
   external = href.startsWith("http") || href.startsWith("mailto:"),
 }: {
   href: string;
   children: ReactNode;
   className?: string;
+  /** Ink titles underline on hover. Navy is for venues, citations, and profile links. */
+  tone?: "link" | "ink";
   external?: boolean;
 }) {
   return (
     <a
       href={href}
       className={cn(
-        "text-[var(--link)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:underline",
+        "underline-offset-[0.18em] hover:underline focus-visible:outline-none focus-visible:underline",
+        tone === "ink" ? "text-[var(--ink)]" : "text-[var(--link)]",
         className,
       )}
       {...(external

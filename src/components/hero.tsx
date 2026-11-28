@@ -9,11 +9,11 @@ export function Hero() {
           {profile.name}
         </h1>
         {profile.tagline ? (
-          <p className="mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-[var(--ink-soft)] sm:text-[1.0625rem]">
+          <p className="mt-4 max-w-xl text-[1.05rem] leading-relaxed text-[var(--ink-soft)] sm:text-[1.125rem]">
             {profile.tagline}
           </p>
         ) : null}
-        <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           {profile.email ? (
             <TextLink href={`mailto:${profile.email}`}>Email</TextLink>
           ) : null}

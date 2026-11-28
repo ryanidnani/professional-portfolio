@@ -79,7 +79,7 @@ export async function PublicationsSection() {
       <h2 className="section-title">Publications</h2>
 
       {papers.length > 0 ? (
-        <div className="mt-8">
+        <div className="mt-10">
           <h3 className="section-label">Papers</h3>
           <PublicationList items={papers} />
         </div>

@@ -15,7 +15,7 @@ export function PeerReviewsSection() {
       <h2 className="section-title">Peer reviews</h2>
 
       {publishedReviews.length > 0 ? (
-        <div className="mt-8">
+        <div className="mt-10">
           <h3 className="section-label">Acknowledged</h3>
           <EntryList>
             {publishedReviews.map((review) => (
