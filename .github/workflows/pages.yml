@@ -3,13 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
-  schedule:
-    # 15:00 UTC, once a day. GitHub may start the job a few minutes late.
-    - cron: "0 15 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -30,16 +27,6 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Refresh Google Scholar snapshot
-        run: python3 scripts/sync_scholar.py || true
-      - name: Save citation snapshot
-        run: |
-          if git diff --quiet -- src/content/scholar-snapshot.json; then
-            exit 0
-          fi
-          git add src/content/scholar-snapshot.json
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update Google Scholar citation counts."
-          git push origin HEAD || echo "Could not push the snapshot. This build still uses the fresh counts."
       - name: Build
         run: npx next build
       - name: Upload artifact

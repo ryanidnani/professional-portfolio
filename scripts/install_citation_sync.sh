@@ -1,6 +1,7 @@
 #!/bin/bash
 # Install the launchd job that publishes new Google Scholar citation counts.
-# The job runs every six hours while this Mac is awake.
+# The job runs once a day at local midnight. If the Mac is asleep, it runs
+# when the Mac next wakes.
 
 set -euo pipefail
 
@@ -27,8 +28,13 @@ cat >"$PLIST" <<EOF
     <string>/bin/bash</string>
     <string>${APP}/publish_citations.sh</string>
   </array>
-  <key>StartInterval</key>
-  <integer>21600</integer>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>0</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
   <key>RunAtLoad</key>
   <false/>
   <key>EnvironmentVariables</key>
@@ -47,5 +53,5 @@ EOF
 launchctl bootout "${DOMAIN}/${LABEL}" 2>/dev/null || true
 launchctl bootstrap "${DOMAIN}" "$PLIST"
 launchctl enable "${DOMAIN}/${LABEL}"
-echo "Installed ${LABEL}. It checks Google Scholar every six hours."
+echo "Installed ${LABEL}. It checks Google Scholar once a day at local midnight."
 echo "Log: ${HOME}/Library/Logs/portfolio-citations.log"
