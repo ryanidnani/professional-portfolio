@@ -36,7 +36,7 @@ function cleanVenue(venue: string): string {
   return venue
     .replace(/,?\s*\d{4}\s*$/, "")
     .replace(/,?\s+e\d+\s*$/i, "")
-    .replace(/\s+\d+\s*\((?!suppl\b)[^)]*\)\s*$/i, "")
+    .replace(/\s+\d+\s*\([^)]*\)\s*$/, "")
     .replace(/\s+\d+,\s*[\w.]+\s*$/, "")
     .trim();
 }

@@ -19,7 +19,7 @@ const venueHomepages: { venue: RegExp; url: string }[] = [
     url: "https://journals.lww.com/asaiojournal/",
   },
   {
-    venue: /^Journal for ImmunoTherapy of Cancer\b/i,
+    venue: /^Journal for ImmunoTherapy of Cancer$/i,
     url: "https://jitc.bmj.com/",
   },
   {
