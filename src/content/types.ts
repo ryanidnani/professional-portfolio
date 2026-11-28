@@ -15,7 +15,7 @@ export type Publication = SampleFlag & {
   authors: string;
   summary: string;
   url?: string;
-  /** Journal homepage. Conferences have no journal link. */
+  /** Journal or conference homepage. */
   venueUrl?: string;
   status: "published" | "preprint" | "in-review" | "poster";
   citedBy: number;

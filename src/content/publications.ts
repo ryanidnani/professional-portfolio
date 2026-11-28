@@ -3,10 +3,9 @@
  * from Google Scholar. The published site keeps the last successful reading
  * in scholar-snapshot.json when a build cannot reach Scholar.
  *
- * Journal homepages are matched on the cleaned venue name. A conference
- * venue stays unlinked.
+ * Homepages are matched on the cleaned venue name.
  */
-const journalHomepages: { venue: RegExp; url: string }[] = [
+const venueHomepages: { venue: RegExp; url: string }[] = [
   {
     venue: /^Frontiers in Physiology$/i,
     url: "https://www.frontiersin.org/journals/physiology",
@@ -20,13 +19,17 @@ const journalHomepages: { venue: RegExp; url: string }[] = [
     url: "https://journals.lww.com/asaiojournal/",
   },
   {
-    venue: /^Journal for ImmunoTherapy of Cancer$/i,
+    venue: /^Journal for ImmunoTherapy of Cancer\b/i,
     url: "https://jitc.bmj.com/",
+  },
+  {
+    venue: /^2025 AIChE Annual Meeting$/i,
+    url: "https://www.aiche.org/conferences/aiche-annual-meeting/2025",
   },
 ];
 
-export function journalHomepage(venue: string): string | undefined {
-  return journalHomepages.find((entry) => entry.venue.test(venue))?.url;
+export function venueHomepage(venue: string): string | undefined {
+  return venueHomepages.find((entry) => entry.venue.test(venue))?.url;
 }
 
 export const knownPublicationLinks: {

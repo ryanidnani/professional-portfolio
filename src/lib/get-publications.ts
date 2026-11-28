@@ -1,4 +1,4 @@
-import { journalHomepage, knownPublicationLinks } from "@/content/publications";
+import { knownPublicationLinks, venueHomepage } from "@/content/publications";
 import scholarSnapshot from "@/content/scholar-snapshot.json";
 import type { Publication } from "@/content/types";
 
@@ -36,7 +36,7 @@ function cleanVenue(venue: string): string {
   return venue
     .replace(/,?\s*\d{4}\s*$/, "")
     .replace(/,?\s+e\d+\s*$/i, "")
-    .replace(/\s+\d+\s*\([^)]*\)\s*$/, "")
+    .replace(/\s+\d+\s*\((?!suppl\b)[^)]*\)\s*$/i, "")
     .replace(/\s+\d+,\s*[\w.]+\s*$/, "")
     .trim();
 }
@@ -99,7 +99,7 @@ function toPublication(record: ScholarRecord): Publication {
     id: `scholar-${record.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 48)}`,
     title: record.title,
     venue: venue || "Publication",
-    venueUrl: journalHomepage(venue),
+    venueUrl: venueHomepage(venue),
     meeting: known?.meeting,
     meetingUrl: known?.meetingUrl,
     year: record.year,
