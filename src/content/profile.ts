@@ -2,7 +2,7 @@ import type { SiteProfile } from "./types";
 
 export const profile: SiteProfile = {
   name: "Ryan Idnani",
-  tagline: "Publications, peer review, and self-directed projects.",
+  tagline: "Selected publications, peer review, and independent projects.",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ryan-idnani" },
     { label: "GitHub", href: "https://github.com/ryanidnani" },

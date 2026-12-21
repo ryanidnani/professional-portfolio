@@ -1,7 +1,7 @@
 import type { PublicationRecord } from "./types";
 
 /**
- * One record per work. `title` is the exact Google Scholar title.
+ * One record per work. `title` is the Google Scholar title.
  * Citation counts, year, and the venue name come from Scholar. A work with
  * no record here still appears, linked to its Scholar page.
  */
@@ -16,9 +16,9 @@ export const publicationRecords: PublicationRecord[] = [
   },
   {
     title:
-      "Engineering the Future of Organ Transplantation: A Comprehensive Review of 3D Bioprinting Advances for Organ Bioengineering",
+      "Engineering the future of organ transplantation: A comprehensive review of 3D bioprinting advances for organ bioengineering",
     summary:
-      "Review of organ-scale 3D bioprinting spanning design constraints, bioprinting physics, biomaterials, and translational considerations.",
+      "Review of bioprinting methods, bioinks, and vascularization strategies, with quantitative design benchmarks for engineering organs for transplantation.",
     url: "https://doi.org/10.1016/j.bprint.2025.e00463",
     venueUrl: "https://www.sciencedirect.com/journal/bioprinting",
   },
@@ -52,6 +52,10 @@ export const publicationRecords: PublicationRecord[] = [
   },
 ];
 
+function publicationTitleKey(title: string): string {
+  return title.trim().toLowerCase();
+}
+
 const publicationRecordsByTitle = new Map<string, PublicationRecord>();
 
 for (const record of publicationRecords) {
@@ -59,20 +63,23 @@ for (const record of publicationRecords) {
   if (!title) {
     throw new Error("A publication record is missing its Scholar title.");
   }
-  if (publicationRecordsByTitle.has(title)) {
+  const key = publicationTitleKey(title);
+  if (publicationRecordsByTitle.has(key)) {
     throw new Error(`Duplicate publication title: ${title}`);
   }
-  publicationRecordsByTitle.set(title, record);
+  publicationRecordsByTitle.set(key, record);
 }
 
 export function publicationRecord(title: string): PublicationRecord | undefined {
-  return publicationRecordsByTitle.get(title.trim());
+  return publicationRecordsByTitle.get(publicationTitleKey(title));
 }
 
 /** Name curated records whose title is no longer on the Scholar list. */
 export function reportUnmatchedPublicationRecords(titles: Iterable<string>): void {
-  const seen = new Set(titles);
-  const missing = publicationRecords.filter((record) => !seen.has(record.title.trim()));
+  const seen = new Set([...titles].map(publicationTitleKey));
+  const missing = publicationRecords.filter(
+    (record) => !seen.has(publicationTitleKey(record.title)),
+  );
   if (missing.length === 0) return;
   console.warn(
     `These publication records did not match a Google Scholar title:\n${missing

@@ -1,6 +1,6 @@
 # Ryan Idnani — Portfolio
 
-A curated public index for **Ryan Idnani**: selected publications, peer reviews, and self-directed projects in bioengineering, data, and computation.
+A curated public index for **Ryan Idnani**: selected publications, peer review, and independent projects in bioengineering, data, and computation.
 
 Calm typography, muted palette, minimal chrome. It complements LinkedIn rather than repeating a résumé.
 
@@ -32,7 +32,7 @@ Edit the typed modules under `src/content/`:
 | File | Purpose |
 | --- | --- |
 | `profile.ts` | Name, tagline, and profile links |
-| `publications.ts` | One record per work, keyed by its exact Google Scholar title: canonical link, summary, venue, and meeting. Citation counts are filled in from Scholar at build time, or from `scholar-snapshot.json` when Scholar is unreachable. |
+| `publications.ts` | One record per work, keyed by its Google Scholar title: canonical link, summary, venue, and meeting. Citation counts are filled in from Scholar at build time, or from `scholar-snapshot.json` when Scholar is unreachable. |
 | `peer-reviews.ts` | Acknowledged reviews, and confidential reviews counted by journal |
 | `projects.ts` | Personal builds, with separate live, source, and write-up links |
 
