@@ -10,7 +10,7 @@ export const projects: PersonalProject[] = [
     name: "Kaiya Health Dashboard",
     year: 2026,
     blurb:
-      "Personal health analytics platform that aggregates WHOOP, smart-scale, training, and nutrition data to surface trends and correlation insights for fitness, recovery, and body composition.",
+      "Personal health analytics platform that aggregates wearable, smart-scale, training, and nutrition data to surface trends and correlation insights for fitness, recovery, and body composition.",
     stack: ["Python", "Starlette", "JavaScript"],
     url: "https://kaiyahealth.app",
     isSample: false,
