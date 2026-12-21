@@ -1,3 +1,4 @@
+import { AuthorLine } from "@/components/author-line";
 import { Entry, EntryList, EntryMeta, EntryNote } from "@/components/entry-list";
 import { Section } from "@/components/section";
 import { TextLink } from "@/components/text-link";
@@ -29,7 +30,9 @@ function PublicationList({ items }: { items: Publication[] }) {
             href={pub.url}
             isSample={pub.isSample}
           >
-            <EntryMeta>{pub.authors}</EntryMeta>
+            <EntryMeta>
+              <AuthorLine authors={pub.authors} />
+            </EntryMeta>
             <EntryMeta>
               {pub.venueUrl ? (
                 <TextLink href={pub.venueUrl}>{pub.venue}</TextLink>

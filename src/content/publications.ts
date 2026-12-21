@@ -1,24 +1,17 @@
 import type { PublicationRecord } from "./types";
 
 /**
- * One record per work. `title` is the exact Google Scholar title.
- * Citation counts, year, and the venue name come from Scholar. A work with
- * no record here still appears, linked to its Scholar page.
+ * One record per work. `title` is the Google Scholar title.
+ * The list order is the order shown on the site. Citation counts, year, and
+ * the venue name come from Scholar. A work with no record here still appears,
+ * after the curated entries, linked to its Scholar page.
  */
 export const publicationRecords: PublicationRecord[] = [
   {
     title:
-      "An inexpensive open-source chamber for controlled hypoxia/hyperoxia exposure",
+      "Engineering the future of organ transplantation: A comprehensive review of 3D bioprinting advances for organ bioengineering",
     summary:
-      "Open-source hardware for controlled hypoxia and hyperoxia exposure in perinatal biology research.",
-    url: "https://doi.org/10.3389/fphys.2022.891005",
-    venueUrl: "https://www.frontiersin.org/journals/physiology",
-  },
-  {
-    title:
-      "Engineering the Future of Organ Transplantation: A Comprehensive Review of 3D Bioprinting Advances for Organ Bioengineering",
-    summary:
-      "Review of organ-scale 3D bioprinting spanning design constraints, bioprinting physics, biomaterials, and translational considerations.",
+      "Review of bioprinting methods, bioinks, and vascularization strategies, with quantitative design benchmarks for engineering organs for transplantation.",
     url: "https://doi.org/10.1016/j.bprint.2025.e00463",
     venueUrl: "https://www.sciencedirect.com/journal/bioprinting",
   },
@@ -29,6 +22,14 @@ export const publicationRecords: PublicationRecord[] = [
       "Physics-guided framing of perfusable bioorgan design using Navier–Stokes principles for bioprinting.",
     url: "https://doi.org/10.1097/mat.0000000000002834",
     venueUrl: "https://journals.lww.com/asaiojournal/",
+  },
+  {
+    title:
+      "An inexpensive open-source chamber for controlled hypoxia/hyperoxia exposure",
+    summary:
+      "Open-source hardware for controlled hypoxia and hyperoxia exposure in perinatal biology research.",
+    url: "https://doi.org/10.3389/fphys.2022.891005",
+    venueUrl: "https://www.frontiersin.org/journals/physiology",
   },
   {
     title:
@@ -52,6 +53,10 @@ export const publicationRecords: PublicationRecord[] = [
   },
 ];
 
+function publicationTitleKey(title: string): string {
+  return title.trim().toLowerCase();
+}
+
 const publicationRecordsByTitle = new Map<string, PublicationRecord>();
 
 for (const record of publicationRecords) {
@@ -59,20 +64,31 @@ for (const record of publicationRecords) {
   if (!title) {
     throw new Error("A publication record is missing its Scholar title.");
   }
-  if (publicationRecordsByTitle.has(title)) {
+  const key = publicationTitleKey(title);
+  if (publicationRecordsByTitle.has(key)) {
     throw new Error(`Duplicate publication title: ${title}`);
   }
-  publicationRecordsByTitle.set(title, record);
+  publicationRecordsByTitle.set(key, record);
 }
 
 export function publicationRecord(title: string): PublicationRecord | undefined {
-  return publicationRecordsByTitle.get(title.trim());
+  return publicationRecordsByTitle.get(publicationTitleKey(title));
+}
+
+/** Curated display order. Unlisted works sort after every recorded title. */
+export function publicationOrder(title: string): number {
+  const index = publicationRecords.findIndex(
+    (record) => publicationTitleKey(record.title) === publicationTitleKey(title),
+  );
+  return index === -1 ? Number.POSITIVE_INFINITY : index;
 }
 
 /** Name curated records whose title is no longer on the Scholar list. */
 export function reportUnmatchedPublicationRecords(titles: Iterable<string>): void {
-  const seen = new Set(titles);
-  const missing = publicationRecords.filter((record) => !seen.has(record.title.trim()));
+  const seen = new Set([...titles].map(publicationTitleKey));
+  const missing = publicationRecords.filter(
+    (record) => !seen.has(publicationTitleKey(record.title)),
+  );
   if (missing.length === 0) return;
   console.warn(
     `These publication records did not match a Google Scholar title:\n${missing

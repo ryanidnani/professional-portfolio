@@ -24,8 +24,8 @@ export type Publication = SampleFlag & {
 
 /**
  * Curated fields for one work on the Google Scholar profile.
- * `title` must match that profile exactly. Citation counts, year, and the
- * venue name are filled in from Scholar at build time.
+ * `title` must match that profile, ignoring capitalization. Citation counts,
+ * year, and the venue name are filled in from Scholar at build time.
  */
 export type PublicationRecord = {
   title: string;
