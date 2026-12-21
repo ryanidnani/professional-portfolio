@@ -32,7 +32,7 @@ Edit the typed modules under `src/content/`:
 | File | Purpose |
 | --- | --- |
 | `profile.ts` | Name, tagline, and profile links |
-| `publications.ts` | One record per work, keyed by its Google Scholar title: canonical link, summary, venue, and meeting. Citation counts are filled in from Scholar at build time, or from `scholar-snapshot.json` when Scholar is unreachable. |
+| `publications.ts` | One record per work, keyed by its Google Scholar title: canonical link, summary, venue, and meeting. The file order is the order shown on the site. Citation counts are filled in from Scholar at build time, or from `scholar-snapshot.json` when Scholar is unreachable. |
 | `peer-reviews.ts` | Acknowledged reviews, and confidential reviews counted by journal |
 | `projects.ts` | Personal builds, with separate live, source, and write-up links |
 

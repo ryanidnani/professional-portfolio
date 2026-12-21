@@ -1,4 +1,5 @@
 import {
+  publicationOrder,
   publicationRecord,
   reportUnmatchedPublicationRecords,
 } from "@/content/publications";
@@ -136,9 +137,10 @@ export function parseScholarProfile(html: string): Publication[] {
   return publications;
 }
 
-function sortLikeScholar(publications: Publication[]): Publication[] {
+function sortForPortfolio(publications: Publication[]): Publication[] {
   return [...publications].sort((a, b) => {
-    if (b.citedBy !== a.citedBy) return b.citedBy - a.citedBy;
+    const order = publicationOrder(a.title) - publicationOrder(b.title);
+    if (order !== 0) return order;
     if (b.year !== a.year) return b.year - a.year;
     return a.title.localeCompare(b.title);
   });
@@ -190,7 +192,7 @@ export async function getPublications(): Promise<PublicationList> {
     console.warn(
       "Google Scholar was unavailable. Using the saved publication list.",
     );
-    const items = sortLikeScholar(scholarSnapshot.publications.map(toPublication));
+    const items = sortForPortfolio(scholarSnapshot.publications.map(toPublication));
     reportUnmatchedPublicationRecords(items.map((item) => item.title));
     return {
       items,
@@ -201,7 +203,7 @@ export async function getPublications(): Promise<PublicationList> {
   console.log(`Loaded ${collected.length} publications from Google Scholar.`);
   reportUnmatchedPublicationRecords(collected.map((item) => item.title));
   return {
-    items: sortLikeScholar(collected),
+    items: sortForPortfolio(collected),
     source: "google-scholar",
     syncedAt,
   };

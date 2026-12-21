@@ -2,18 +2,11 @@ import type { PublicationRecord } from "./types";
 
 /**
  * One record per work. `title` is the Google Scholar title.
- * Citation counts, year, and the venue name come from Scholar. A work with
- * no record here still appears, linked to its Scholar page.
+ * The list order is the order shown on the site. Citation counts, year, and
+ * the venue name come from Scholar. A work with no record here still appears,
+ * after the curated entries, linked to its Scholar page.
  */
 export const publicationRecords: PublicationRecord[] = [
-  {
-    title:
-      "An inexpensive open-source chamber for controlled hypoxia/hyperoxia exposure",
-    summary:
-      "Open-source hardware for controlled hypoxia and hyperoxia exposure in perinatal biology research.",
-    url: "https://doi.org/10.3389/fphys.2022.891005",
-    venueUrl: "https://www.frontiersin.org/journals/physiology",
-  },
   {
     title:
       "Engineering the future of organ transplantation: A comprehensive review of 3D bioprinting advances for organ bioengineering",
@@ -29,6 +22,14 @@ export const publicationRecords: PublicationRecord[] = [
       "Physics-guided framing of perfusable bioorgan design using Navier–Stokes principles for bioprinting.",
     url: "https://doi.org/10.1097/mat.0000000000002834",
     venueUrl: "https://journals.lww.com/asaiojournal/",
+  },
+  {
+    title:
+      "An inexpensive open-source chamber for controlled hypoxia/hyperoxia exposure",
+    summary:
+      "Open-source hardware for controlled hypoxia and hyperoxia exposure in perinatal biology research.",
+    url: "https://doi.org/10.3389/fphys.2022.891005",
+    venueUrl: "https://www.frontiersin.org/journals/physiology",
   },
   {
     title:
@@ -72,6 +73,14 @@ for (const record of publicationRecords) {
 
 export function publicationRecord(title: string): PublicationRecord | undefined {
   return publicationRecordsByTitle.get(publicationTitleKey(title));
+}
+
+/** Curated display order. Unlisted works sort after every recorded title. */
+export function publicationOrder(title: string): number {
+  const index = publicationRecords.findIndex(
+    (record) => publicationTitleKey(record.title) === publicationTitleKey(title),
+  );
+  return index === -1 ? Number.POSITIVE_INFINITY : index;
 }
 
 /** Name curated records whose title is no longer on the Scholar list. */
