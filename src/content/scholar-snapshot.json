@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-16T08:00:01Z",
+  "syncedAt": "2026-12-22T08:00:02Z",
   "publications": [
     {
       "title": "An inexpensive open-source chamber for controlled hypoxia/hyperoxia exposure",
@@ -20,9 +20,9 @@
       "scholarHref": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=XKmKMLYAAAAJ&pagesize=100&citation_for_view=XKmKMLYAAAAJ:u5HHmVD_uO8C"
     },
     {
-      "title": "Leveraging Navier–Stokes Principles to Engineer Perfusable Bioorgans: A Physics-Guided Paradigm for Bioprinting",
+      "title": "Leveraging Navier-Stokes Principles to Engineer Perfusable Bioorgans: A Physics-Guided Paradigm for Bioprinting.",
       "authors": "S Khan, R Idnani, AV Garcia",
-      "venue": "ASAIO Journal",
+      "venue": "ASAIO Journal (American Society for Artificial Internal Organs: 1992)",
       "year": 2026,
       "citedBy": 0,
       "citedByUrl": "",
