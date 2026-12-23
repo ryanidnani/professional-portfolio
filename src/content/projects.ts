@@ -30,10 +30,20 @@ export const projects: PersonalProject[] = [
     name: "Stock Market Predictions Model",
     year: 2025,
     blurb:
-      "Event-driven research framework for golden-cross and death-cross detections, with machine-learning trade screening and a daily public dashboard. Education and research only—not investment advice.",
+      "Event-driven research framework for golden-cross and death-cross detections, with machine-learning trade screening and a daily public dashboard. Education and research only - not investment advice.",
     stack: ["Python", "LightGBM", "JavaScript"],
     url: "https://ryanidnani.github.io/StockMarketPredictionModel/",
     repoUrl: "https://github.com/ryanidnani/StockMarketPredictionModel",
+    isSample: false,
+  },
+  {
+    id: "proj-igem-clonebots-assembly",
+    name: "iGEM Clonebots Assembly Poster",
+    year: 2024,
+    blurb:
+      "Clonebots Assembly aimed to automate molecular cloning reactions using bacterial strains to perform programmable DNA assembly reactions in vivo, helping researchers expedite therapeutic development.",
+    stack: ["Synthetic biology", "Molecular cloning"],
+    writeUpUrl: "/igem-clonebots-assembly-poster.pdf",
     isSample: false,
   },
   {

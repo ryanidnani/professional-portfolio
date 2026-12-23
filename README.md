@@ -42,7 +42,7 @@ Every review links to the journal homepage. Unpublished manuscripts stay confide
 
 ### Projects
 
-The title links to where the project lives. Set `url` for a deployed project. If there is no live site, set `writeUpUrl` or `repoUrl` and the title links there instead.
+The title links to where the project lives. Set `url` for a deployed project. If there is no live site, set `writeUpUrl` or `repoUrl` and the title links there instead. A poster PDF belongs in `public/`, with `writeUpUrl` pointing at that file.
 
 `isSample: true` badges an entry that is not yet verified. Verified entries keep it `false`. Do not invent claims.
 

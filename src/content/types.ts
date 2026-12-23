@@ -77,7 +77,7 @@ export type PersonalProject = SampleFlag & {
   url?: string;
   /** Source repository, used when there is no live project or write-up. */
   repoUrl?: string;
-  /** Article or longer write-up, used when there is no live project. */
+  /** Article, poster, or longer write-up, used when there is no live project. */
   writeUpUrl?: string;
 };
 
